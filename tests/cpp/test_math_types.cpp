@@ -1,6 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers_floating_point.hpp>
 #include <mmgym/common/math_types.hpp>
+#include <numbers>
 
 using Catch::Matchers::WithinAbs;
 
@@ -22,7 +23,7 @@ TEST_CASE("Pose to Matrix and Back Conversion", "[math]") {
     original_pose.position = mmgym::Vector3d(0.5, -0.2, 0.8);
 
     // 设定绕 Z 轴旋转 90 度的四元数
-    Eigen::AngleAxisd roll_angle(M_PI / 2.0, mmgym::Vector3d::UnitZ());
+    Eigen::AngleAxisd roll_angle(std::numbers::pi / 2.0, mmgym::Vector3d::UnitZ());
     original_pose.orientation = mmgym::Quaterniond(roll_angle);
 
     // 转成 4x4 齐次矩阵
